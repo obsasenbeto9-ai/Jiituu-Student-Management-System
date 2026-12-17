@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JIITUU — Student Management & Digital Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><link rel="stylesheet" href="css/style.css"><script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script></head>
+<body>
+<header class="top"><a class="logo" href="#">jiituu<span>.</span></a>
+<div class="actions"><select data-lang data-i18n-skip aria-label="Language" class="ghost langsel" id="lang"><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option></select><button id="theme" class="ghost" aria-label="Switch light/dark">◐</button><button id="loginBtn" class="btn">Sign in</button><button id="logout" class="ghost hide">Sign out</button></div></header>
+
+<main id="landing">
+ <section class="hero"><div><h1>One platform. Many services. Better education.</h1>
+  <p>JIITUU brings registration, digital ID, marks, attendance, permissions, fees and a digital library together for every school from KG to Grade 12.</p>
+  <button class="btn big" onclick="openLogin()">Open your dashboard</button></div>
+  <div class="idcard"><div class="idtop"><b>JIITUU</b><small>Student ID</small></div>
+   <div class="idbody"><div class="photo">BL</div><div><h3>Boontu Lemma</h3><p>Grade 10 · Section A</p><p class="mono">JT-1001</p></div>
+   <div class="qr"></div></div><div class="idfoot">Scan to verify · signed token, no personal data</div></div></section>
+ <section class="features" id="feat"></section>
+</main>
+
+<main id="app" class="hide"><nav id="nav"></nav><div id="view"></div></main>
+
+<dialog id="login"><form method="dialog" id="loginForm"><h2>Welcome back</h2>
+ <label>Language<select data-lang data-i18n-skip aria-label="Language" id="langL"><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option></select></label>
+ <label>Username or student ID<input name="username" required></label>
+ <label>Password<input name="password" type="password" required></label>
+ <label id="codeL" class="hide">Authenticator code<input name="code" inputmode="numeric" autocomplete="one-time-code"></label>
+ <p class="err" id="lerr"></p><button class="btn">Sign in</button>
+ <button type="button" class="ghost small" id="forgot">Forgot password?</button>
+ <p class="hint">Students: your ID number is both username and password. After approval, sign in and upload your photo to get your ID card.</p><p class="hint">Demo: admin / admin123 · teacher / teach123 · librarian / lib123 · parent / parent123 · student: JT-1001 / JT-1001</p></form></dialog>
+<dialog id="verD"><form method="dialog"><h2>Transcript verification</h2><div id="verOut"></div><button class="btn">Close</button></form></dialog>
+<dialog id="actD"><form id="actF"><h2>Open your account</h2><label>Language<select data-lang data-i18n-skip aria-label="Language"><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option></select></label><p class="hint">Type the password that was sent to you in the other message.</p><label>Password<input name="password" type="password" required></label><p class="err" id="aerr"></p><button class="btn">Sign in</button></form></dialog>
+<dialog id="resetD"><form id="resetF"><h2>Choose a new password</h2><label>New password (8+ characters)<input name="password" type="password" minlength="8" required></label><p class="err" id="rerr"></p><button class="btn">Save password</button></form></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="src/i18n.js"></script>
+<script src="src/core/dom.js"></script>
+<script src="src/core/state.js"></script>
+<script src="src/core/api.js"></script>
+<script src="src/shell/chrome.js"></script>
+<script src="src/shell/menu.js"></script>
+<script src="src/shell/router.js"></script>
+<script src="src/ui/helpers.js"></script>
+<script src="src/ui/forms.js"></script>
+<script src="src/ui/cards.js"></script>
+<script src="src/ui/map.js"></script>
+<script src="src/ui/transcript.js"></script>
+<script src="src/pages/accounts.js"></script>
+<script src="src/pages/approvals.js"></script>
+<script src="src/pages/assignments.js"></script>
+<script src="src/pages/attendance.js"></script>
+<script src="src/pages/audit.js"></script>
+<script src="src/pages/backups.js"></script>
+<script src="src/pages/classes.js"></script>
+<script src="src/pages/dashboard.js"></script>
+<script src="src/pages/exams.js"></script>
+<script src="src/pages/fees.js"></script>
+<script src="src/pages/idcard.js"></script>
+<script src="src/pages/library.js"></script>
+<script src="src/pages/map.js"></script>
+<script src="src/pages/marks.js"></script>
+<script src="src/pages/myfiles.js"></script>
+<script src="src/pages/notifications.js"></script>
+<script src="src/pages/parents.js"></script>
+<script src="src/pages/permissions.js"></script>
+<script src="src/pages/profile.js"></script>
+<script src="src/pages/report.js"></script>
+<script src="src/pages/reports.js"></script>
+<script src="src/pages/requests.js"></script>
+<script src="src/pages/schools.js"></script>
+<script src="src/pages/settings.js"></script>
+<script src="src/pages/studentfiles.js"></script>
+<script src="src/pages/students.js"></script>
+<script src="src/pages/timetable.js"></script>
+<script src="src/pages/top3.js"></script>
+<script src="src/pages/transcripts.js"></script>
+<script src="src/pages/verify.js"></script>
+<script src="src/boot/start.js"></script>
+</body></html>
